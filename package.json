@@ -1,10 +1,14 @@
 {
-  "name": "melissa-iptv-relay",
+  "name": "melissa-po-token-api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node server.mjs",
-    "client": "node client.mjs"
+    "setup:provider": "sh ./setup-provider.sh",
+    "start": "sh ./setup-provider.sh && node server.mjs",
+    "check": "node --check server.mjs"
   }
 }

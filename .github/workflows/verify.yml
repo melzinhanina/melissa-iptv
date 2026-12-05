@@ -1,4 +1,4 @@
-name: Verify relay
+name: Verify PO Token API
 
 on:
   push:
@@ -13,4 +13,3 @@ jobs:
         with:
           node-version: 22
       - run: node --check server.mjs
-      - run: node --check cache/segment-cache.mjs
