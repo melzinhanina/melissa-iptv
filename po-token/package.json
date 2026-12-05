@@ -1,0 +1,14 @@
+{
+  "name": "melissa-po-token-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup:provider": "sh ./setup-provider.sh",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  }
+}
