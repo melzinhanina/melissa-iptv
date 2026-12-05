@@ -8,7 +8,7 @@
   },
   "scripts": {
     "setup:provider": "sh ./setup-provider.sh",
-    "start": "sh ./setup-provider.sh && node server.mjs",
-    "check": "node --check server.mjs"
+    "start": "sh ./setup-provider.sh && node server.js",
+    "check": "node --check server.js"
   }
 }

@@ -7,7 +7,6 @@ import path from "node:path";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const PROVIDER_PORT = Number(process.env.PROVIDER_PORT || 4416);
-const MAX_CONCURRENT = Math.max(1, Number(process.env.MAX_CONCURRENT || 4));
 const PROVIDER_URL = `http://127.0.0.1:${PROVIDER_PORT}`;
 const PROVIDER_MAIN = path.join(
   root,
@@ -18,7 +17,6 @@ const PROVIDER_MAIN = path.join(
   "main.js"
 );
 
-let activeRequests = 0;
 let stopping = false;
 
 function sendJson(res, status, value) {
@@ -134,9 +132,7 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, 200, {
       ok: true,
       service: "melissa-po-token-api",
-      provider: "bgutil-ytdlp-pot-provider",
-      active_requests: activeRequests,
-      max_concurrent: MAX_CONCURRENT
+      provider: "bgutil-ytdlp-pot-provider"
     });
     return;
   }
@@ -151,12 +147,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (activeRequests >= MAX_CONCURRENT) {
-    sendJson(res, 429, { error: "Service busy; retry shortly" });
-    return;
-  }
-
-  activeRequests++;
   try {
     const body = await readJson(req);
     const validationError = validateBody(body);
@@ -186,8 +176,6 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, error.statusCode || 502, {
       error: error.statusCode ? error.message : "PO Token provider unavailable"
     });
-  } finally {
-    activeRequests--;
   }
 });
 

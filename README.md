@@ -1,6 +1,6 @@
 # Melissa PO Token API
 
-API pública para gerar YouTube Proof-of-Origin Tokens (PO Tokens), usando o provider oficial da comunidade [bgutil-ytdlp-pot-provider](https://github.com/Brainicism/bgutil-ytdlp-pot-provider).
+API pública para gerar YouTube Proof-of-Origin Tokens (PO Tokens), usando o provider [bgutil-ytdlp-pot-provider](https://github.com/Brainicism/bgutil-ytdlp-pot-provider).
 
 Este repositório foi convertido para o serviço PO Token. O antigo projeto IPTV não faz mais parte da branch principal.
 
@@ -59,7 +59,7 @@ curl -X POST "https://SEU-DOMINIO/get_pot" \
 - Sem senha.
 - Sem API key.
 - Sem cota fixa por usuário.
-- Até `MAX_CONCURRENT` gerações simultâneas. Ao atingir esse limite, a API responde HTTP 429 até liberar uma vaga.
+- O controle de tráfego e os limites de requisições ficam a cargo da plataforma Hostless. A aplicação não implementa rate limit nem limite próprio de concorrência.
 
 ## Variáveis
 
@@ -67,7 +67,6 @@ curl -X POST "https://SEU-DOMINIO/get_pot" \
 |---|---:|---|
 | `PORT` | 8080 | Porta pública |
 | `PROVIDER_PORT` | 4416 | Porta interna do BGUtils |
-| `MAX_CONCURRENT` | 4 | Gerações simultâneas |
 
 O provider interno escuta somente em `127.0.0.1`; apenas o gateway HTTP público fica exposto.
 
