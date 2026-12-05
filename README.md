@@ -67,8 +67,11 @@ curl -X POST "https://SEU-DOMINIO/get_pot" \
 |---|---:|---|
 | `PORT` | 8080 | Porta pública |
 | `PROVIDER_PORT` | 4416 | Porta interna do BGUtils |
+| `WARP_SOCKS5` | vazio | Proxy SOCKS5 usado pelo BGUtils na geração |
 
 O provider interno escuta somente em `127.0.0.1`; apenas o gateway HTTP público fica exposto.
+
+Para usar o proxy WARP, configure `WARP_SOCKS5` nas variáveis de ambiente do Hostless com a URL SOCKS5 disponível para o servidor, por exemplo `socks5://HOST:PORT`. O gateway injeta esse proxy apenas na chamada interna ao BGUtils; o consumidor da API não precisa enviar nem conhecer o endereço do proxy. Se a variável ficar vazia, o BGUtils usa a conexão padrão do servidor.
 
 ## Notas
 
