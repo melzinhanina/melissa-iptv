@@ -1,0 +1,21 @@
+name: Verify PO Token API
+
+on:
+  push:
+    paths:
+      - "po-token/**"
+      - ".github/workflows/verify-po-token.yml"
+  pull_request:
+    paths:
+      - "po-token/**"
+      - ".github/workflows/verify-po-token.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check po-token/server.mjs
