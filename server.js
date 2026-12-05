@@ -8,6 +8,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const PROVIDER_PORT = Number(process.env.PROVIDER_PORT || 4416);
 const PROVIDER_URL = `http://127.0.0.1:${PROVIDER_PORT}`;
+const WARP_SOCKS5 = process.env.WARP_SOCKS5?.trim() || "";
 const PROVIDER_MAIN = path.join(
   root,
   "vendor",
@@ -159,7 +160,10 @@ const server = http.createServer(async (req, res) => {
     const upstream = await fetch(`${PROVIDER_URL}/get_pot`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({
+        ...body,
+        ...(WARP_SOCKS5 ? { proxy: WARP_SOCKS5 } : {})
+      }),
       signal: AbortSignal.timeout(90000)
     });
 
